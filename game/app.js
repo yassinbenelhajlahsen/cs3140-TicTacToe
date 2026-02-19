@@ -59,11 +59,20 @@ function drawWinningLine(winCondition) {
 
   const dx = x2 - x1;
   const dy = y2 - y1;
-  const length = Math.hypot(dx, dy);
+  const extension = 64;
+  const baseLength = Math.hypot(dx, dy);
+  if (baseLength === 0) {
+    return;
+  }
+  const length = baseLength + extension;
   const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+  const unitX = dx / baseLength;
+  const unitY = dy / baseLength;
+  const lineStartX = x1 - unitX * (extension / 2);
+  const lineStartY = y1 - unitY * (extension / 2);
 
   winningLine.style.width = `${length}px`;
-  winningLine.style.transform = `translate(${x1}px, ${y1}px) rotate(${angle}deg)`;
+  winningLine.style.transform = `translate(${lineStartX}px, ${lineStartY}px) rotate(${angle}deg)`;
   winningLine.classList.add("show");
 }
 

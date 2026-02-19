@@ -7,8 +7,8 @@
   --line: #c8d2e7;
   --cell-bg: #f9fbff;
   --accent: #1f6feb;
-  --x-color: #e0562e;
-  --o-color: #1d7e56;
+  --x-color: #1f6feb;
+  --o-color: #d33a2c;
 }
 
 * {
@@ -89,8 +89,8 @@ section {
   height: 6px;
   width: 0;
   border-radius: 999px;
-  background: #2f80ff;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(31, 111, 235, 0.35);
+  background: #1aa251;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(26, 162, 81, 0.35);
   transform-origin: left center;
   pointer-events: none;
   opacity: 0;
@@ -110,19 +110,19 @@ section {
 }
 
 .game--status.status-x-win {
-  color: #d33a2c;
+  color: #1f6feb;
 }
 
 .game--status.status-o-win {
-  color: #1d7e56;
-}
-
-.game--status.status-x-turn {
   color: #d33a2c;
 }
 
+.game--status.status-x-turn {
+  color: #1f6feb;
+}
+
 .game--status.status-o-turn {
-  color: #1d7e56;
+  color: #d33a2c;
 }
 
 .game--restart {
