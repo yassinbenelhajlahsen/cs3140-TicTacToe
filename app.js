@@ -72,14 +72,28 @@ function handleResultValidation() {
   let roundWon = false;
 
   // Iterate through each winning condition
+  for (let i = 0; i < winningConditions.length; i++) {
+    // Destructure the three cell indices that form a potential win
+    const [a, b, c] = winningConditions[i];
 
-  // Destructure the three cell indices that form a potential win
+    // If any cell is empty, skip this iteration
+    if (gameState[a] === "" || gameState[b] === "" || gameState[c] === "") {
+      continue;
+    }
 
-  // If any cell is empty, skip this iteration
-
-  // Check if these three positions match, indicating a win
+    // Check if these three positions match, indicating a win
+    if (gameState[a] === gameState[b] && gameState[b] === gameState[c]) {
+      roundWon = true;
+      break;
+    }
+  }
 
   // If the round is won, display the winner and end the game
+  if (roundWon) {
+    statusDisplay.innerHTML = `Player ${currentPlayer} has won!`;
+    gameActive = false;
+    return;
+  }
 
   // If there are no empty cells in 'gameState', it's a draw
 
