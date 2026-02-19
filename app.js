@@ -46,6 +46,8 @@ function handleCellPlayed(clickedCell, clickedCellIndex) {
   gameState[clickedCellIndex] = currentPlayer;
   // Display the current player's symbol in the clicked cell
   clickedCell.innerHTML = currentPlayer;
+  clickedCell.classList.remove("player-x", "player-o");
+  clickedCell.classList.add(currentPlayer === "X" ? "player-x" : "player-o");
 }
 
 /**
@@ -153,7 +155,10 @@ function handleRestartGame() {
   statusDisplay.innerHTML = currentPlayerTurn();
 
   // Clear each cell in the UI
-  cells.forEach((cell) => (cell.innerHTML = ""));
+  cells.forEach((cell) => {
+    cell.innerHTML = "";
+    cell.classList.remove("player-x", "player-o");
+  });
 }
 
 // Add event listeners to each cell for a click event
