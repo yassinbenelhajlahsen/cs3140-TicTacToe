@@ -117,15 +117,20 @@ function handleResultValidation() {
  */
 function handleCellClick(clickedCellEvent) {
   // The clicked cell element
+  const clickedCell = clickedCellEvent.target;
 
   // The index of the cell based on its data attribute
   const clickedCellIndex = parseInt(
     clickedCell.getAttribute("data-cell-index")
   );
 
+  if (gameState[clickedCellIndex] !== "" || !gameActive) {
+    return;
+  }
   // If the cell is already filled or the game is not active, don't do anything
 
   // Otherwise, handle the cell being played and validate results
+  handleCellPlayed(clickedCell, clickedCellIndex);
 
   handleResultValidation();
 }
