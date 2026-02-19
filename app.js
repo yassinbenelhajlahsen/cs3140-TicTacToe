@@ -43,7 +43,9 @@ const cells = document.querySelectorAll(".cell");
  */
 function handleCellPlayed(clickedCell, clickedCellIndex) {
   // Update the game state to reflect the move
+  gameState[clickedCellIndex] = currentPlayer;
   // Display the current player's symbol in the clicked cell
+  clickedCell.innerHTML = currentPlayer;
 }
 
 /**
