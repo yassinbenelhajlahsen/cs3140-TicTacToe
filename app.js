@@ -57,6 +57,7 @@ function handleCellPlayed(clickedCell, clickedCellIndex) {
 function handlePlayerChange() {
   // Toggle the current player
   // Update the status text to reflect the new player's turn
+  statusDisplay.innerHTML = currentPlayerTurn();
 }
 
 /**
