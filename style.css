@@ -42,6 +42,7 @@ section {
 }
 
 .game--container {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(84px, 1fr));
   gap: 8px;
@@ -79,6 +80,26 @@ section {
 
 .cell.player-o {
   color: var(--o-color);
+}
+
+.win-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 6px;
+  width: 0;
+  border-radius: 999px;
+  background: #2f80ff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 4px 12px rgba(31, 111, 235, 0.35);
+  transform-origin: left center;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 180ms ease;
+}
+
+.win-line.show {
+  opacity: 1;
 }
 
 .game--status {

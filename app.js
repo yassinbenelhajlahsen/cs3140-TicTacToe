@@ -7,6 +7,7 @@
 // Select the status display element from the DOM.
 // We'll use this to display messages to the user.
 const statusDisplay = document.querySelector(".game--status");
+const gameContainer = document.querySelector(".game--container");
 
 // Set initial game state values
 let gameActive = true; // This keeps track of whether the game is active or has ended
@@ -33,6 +34,44 @@ const winningConditions = [
   [2, 4, 6],
 ];
 const cells = document.querySelectorAll(".cell");
+const winningLine = document.createElement("div");
+winningLine.className = "win-line";
+gameContainer.appendChild(winningLine);
+let currentWinningCondition = null;
+
+function drawWinningLine(winCondition) {
+  const [startIndex, , endIndex] = winCondition;
+  const startCell = cells[startIndex];
+  const endCell = cells[endIndex];
+
+  if (!startCell || !endCell) {
+    return;
+  }
+
+  const containerRect = gameContainer.getBoundingClientRect();
+  const startRect = startCell.getBoundingClientRect();
+  const endRect = endCell.getBoundingClientRect();
+
+  const x1 = startRect.left - containerRect.left + startRect.width / 2;
+  const y1 = startRect.top - containerRect.top + startRect.height / 2;
+  const x2 = endRect.left - containerRect.left + endRect.width / 2;
+  const y2 = endRect.top - containerRect.top + endRect.height / 2;
+
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const length = Math.hypot(dx, dy);
+  const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+  winningLine.style.width = `${length}px`;
+  winningLine.style.transform = `translate(${x1}px, ${y1}px) rotate(${angle}deg)`;
+  winningLine.classList.add("show");
+}
+
+function clearWinningLine() {
+  winningLine.classList.remove("show");
+  winningLine.style.width = "0";
+  winningLine.style.transform = "translate(0, 0) rotate(0deg)";
+}
 
 /**
  * handleCellPlayed
@@ -73,6 +112,7 @@ function handlePlayerChange() {
  */
 function handleResultValidation() {
   let roundWon = false;
+  let winningCondition = null;
 
   // Iterate through each winning condition
   for (let i = 0; i < winningConditions.length; i++) {
@@ -87,12 +127,15 @@ function handleResultValidation() {
     // Check if these three positions match, indicating a win
     if (gameState[a] === gameState[b] && gameState[b] === gameState[c]) {
       roundWon = true;
+      winningCondition = winningConditions[i];
       break;
     }
   }
 
   // If the round is won, display the winner and end the game
   if (roundWon) {
+    currentWinningCondition = winningCondition;
+    drawWinningLine(currentWinningCondition);
     statusDisplay.innerHTML = `Player ${currentPlayer} has won!`;
     gameActive = false;
     return;
@@ -151,8 +194,10 @@ function handleCellClick(clickedCellEvent) {
 function handleRestartGame() {
   gameActive = true;
   currentPlayer = "X";
+  currentWinningCondition = null;
   gameState = ["", "", "", "", "", "", "", "", ""];
   statusDisplay.innerHTML = currentPlayerTurn();
+  clearWinningLine();
 
   // Clear each cell in the UI
   cells.forEach((cell) => {
@@ -168,3 +213,9 @@ cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
 document
   .querySelector(".game--restart")
   .addEventListener("click", handleRestartGame);
+
+window.addEventListener("resize", () => {
+  if (currentWinningCondition) {
+    drawWinningLine(currentWinningCondition);
+  }
+});
