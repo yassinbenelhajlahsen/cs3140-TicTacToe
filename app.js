@@ -56,6 +56,7 @@ function handleCellPlayed(clickedCell, clickedCellIndex) {
  */
 function handlePlayerChange() {
   // Toggle the current player
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
   // Update the status text to reflect the new player's turn
   statusDisplay.innerHTML = currentPlayerTurn();
 }
@@ -124,10 +125,10 @@ function handleCellClick(clickedCellEvent) {
     clickedCell.getAttribute("data-cell-index")
   );
 
+  // If the cell is already filled or the game is not active, don't do anything
   if (gameState[clickedCellIndex] !== "" || !gameActive) {
     return;
   }
-  // If the cell is already filled or the game is not active, don't do anything
 
   // Otherwise, handle the cell being played and validate results
   handleCellPlayed(clickedCell, clickedCellIndex);
@@ -152,8 +153,13 @@ function handleRestartGame() {
   statusDisplay.innerHTML = currentPlayerTurn();
 
   // Clear each cell in the UI
+  cells.forEach((cell) => (cell.innerHTML = ""));
 }
 
 // Add event listeners to each cell for a click event
+cells.forEach((cell) => cell.addEventListener("click", handleCellClick));
 
 // Add event listener to the restart button
+document
+  .querySelector(".game--restart")
+  .addEventListener("click", handleRestartGame);
