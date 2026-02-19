@@ -18,7 +18,7 @@ let gameState = ["", "", "", "", "", "", "", "", ""]; // Represents the 9 cells 
 const currentPlayerTurn = () => `It's ${currentPlayer}'s turn`;
 
 // Display the initial status message in the DOM
-statusDisplay.innerHTML = currentPlayerTurn();
+setStatusMessage(currentPlayerTurn(), "status-x-turn");
 
 // Define the possible winning conditions for Tic-Tac-Toe
 // Each array within this array represents a set of indices in 'gameState'
