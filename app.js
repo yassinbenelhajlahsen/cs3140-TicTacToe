@@ -96,6 +96,12 @@ function handleResultValidation() {
   }
 
   // If there are no empty cells in 'gameState', it's a draw
+  const roundDraw = !gameState.includes("");
+  if (roundDraw) {
+    statusDisplay.innerHTML = "Game ended in a draw!";
+    gameActive = false;
+    return;
+  }
 
   // If the game is neither won nor drawn, switch to the next player
   handlePlayerChange();
