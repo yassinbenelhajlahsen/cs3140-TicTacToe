@@ -73,6 +73,19 @@ function clearWinningLine() {
   winningLine.style.transform = "translate(0, 0) rotate(0deg)";
 }
 
+function setStatusMessage(message, statusClass = "") {
+  statusDisplay.textContent = message;
+  statusDisplay.classList.remove(
+    "status-x-win",
+    "status-o-win",
+    "status-x-turn",
+    "status-o-turn"
+  );
+  if (statusClass) {
+    statusDisplay.classList.add(statusClass);
+  }
+}
+
 /**
  * handleCellPlayed
  * ----------------
@@ -99,7 +112,10 @@ function handlePlayerChange() {
   // Toggle the current player
   currentPlayer = currentPlayer === "X" ? "O" : "X";
   // Update the status text to reflect the new player's turn
-  statusDisplay.innerHTML = currentPlayerTurn();
+  setStatusMessage(
+    currentPlayerTurn(),
+    currentPlayer === "X" ? "status-x-turn" : "status-o-turn"
+  );
 }
 
 /**
@@ -136,7 +152,10 @@ function handleResultValidation() {
   if (roundWon) {
     currentWinningCondition = winningCondition;
     drawWinningLine(currentWinningCondition);
-    statusDisplay.innerHTML = `Player ${currentPlayer} has won!`;
+    setStatusMessage(
+      `Player ${currentPlayer} has won!`,
+      currentPlayer === "X" ? "status-x-win" : "status-o-win"
+    );
     gameActive = false;
     return;
   }
@@ -144,7 +163,7 @@ function handleResultValidation() {
   // If there are no empty cells in 'gameState', it's a draw
   const roundDraw = !gameState.includes("");
   if (roundDraw) {
-    statusDisplay.innerHTML = "Game ended in a draw!";
+    setStatusMessage("Game ended in a draw!");
     gameActive = false;
     return;
   }
@@ -196,7 +215,7 @@ function handleRestartGame() {
   currentPlayer = "X";
   currentWinningCondition = null;
   gameState = ["", "", "", "", "", "", "", "", ""];
-  statusDisplay.innerHTML = currentPlayerTurn();
+  setStatusMessage(currentPlayerTurn(), "status-x-turn");
   clearWinningLine();
 
   // Clear each cell in the UI

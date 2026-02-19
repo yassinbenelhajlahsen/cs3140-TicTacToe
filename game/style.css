@@ -109,6 +109,22 @@ section {
   font-size: 1.05rem;
 }
 
+.game--status.status-x-win {
+  color: #d33a2c;
+}
+
+.game--status.status-o-win {
+  color: #1d7e56;
+}
+
+.game--status.status-x-turn {
+  color: #d33a2c;
+}
+
+.game--status.status-o-turn {
+  color: #1d7e56;
+}
+
 .game--restart {
   border: 0;
   border-radius: 10px;
